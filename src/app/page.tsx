@@ -1,65 +1,132 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from "react";
+import facebook from "@/../public/facebook.svg";
+import github from "@/../public/github.svg";
+import instagram from "@/../public/instagram.svg";
+import Hero from "@/app/hero/Hero";
+import Navbar from "@/app/navbar/Navbar";
+import { useRouter } from "next/navigation";
+
+const TYPED_TEXT = "nico — full-stack dev, PH";
+
+const SOCIALS = [
+  { src: facebook.src, alt: "Facebook", href: "https://facebook.com" },
+  { src: github.src, alt: "GitHub", href: "https://github.com" },
+  { src: instagram.src, alt: "Instagram", href: "https://instagram.com" },
+];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+  const [showContent, setShowContent] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
+  const [typed, setTyped] = useState("");
+  const router = useRouter();
+
+  // Typewriter effect for the terminal-style eyebrow on the splash screen
+  useEffect(() => {
+    if (showContent) return;
+    let i = 0;
+    const interval = setInterval(() => {
+      i++;
+      setTyped(TYPED_TEXT.slice(0, i));
+      if (i >= TYPED_TEXT.length) clearInterval(interval);
+    }, 45);
+    return () => clearInterval(interval);
+  }, [showContent]);
+
+ const handleContinue = () => {
+    setIsExiting(true);
+
+    setTimeout(() => {
+        setShowContent(true);
+        router.push("/home");
+    }, 420);
+};
+
+  if (!showContent) {
+    return (
+      <div
+        className={`relative flex min-h-[100vh] flex-col items-center justify-center overflow-hidden bg-[#0E1B16] px-6 text-center transition-all duration-500 ${
+          isExiting ? "scale-[1.03] opacity-0" : "opacity-100"
+        }`}
+      >
+        {/* faint dot-grid, nods to graph paper / chalkboard */}
+        <div
+          className="absolute inset-0 opacity-[0.12]"
+          style={{
+            backgroundImage: "radial-gradient(circle, #E9A23B 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+        {/* ambient glow, drifts slowly */}
+        <div className="motion-safe:animate-[float_9s_ease-in-out_infinite] absolute -top-40 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[#E9A23B]/20 blur-[110px]" />
+
+        <div className="relative z-10 flex flex-col items-center gap-5">
+          <div className="motion-safe:animate-[fadeUp_0.6s_ease_both] flex items-center justify-center gap-4">
+            {SOCIALS.map((icon) => (
+              <a
+                key={icon.alt}
+                href={icon.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={icon.alt}
+                className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#F3EFE6]/15 transition-all duration-300 hover:-translate-y-1 hover:border-[#E9A23B]/60 hover:bg-[#E9A23B]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
+              >
+                <img
+                  src={icon.src}
+                  alt=""
+                  className="w-5 opacity-60 brightness-0 invert transition-opacity duration-300 group-hover:opacity-100"
+                />
+              </a>
+            ))}
+          </div>
+
+          <p className="motion-safe:animate-[fadeUp_0.6s_ease_0.1s_both] font-mono text-xs tracking-widest text-[#7C9A82]">
+            $ whoami
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <p className="h-5 font-mono text-sm text-[#E9A23B]">
+            {typed}
+            <span className="ml-0.5 animate-pulse">▌</span>
+          </p>
+
+          <div className="motion-safe:animate-[fadeUp_0.7s_ease_0.25s_both] mt-2">
+            <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-[#F3EFE6] sm:text-6xl">
+              WELCOME TO MY
+            </h1>
+            <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-[#F3EFE6] sm:text-6xl">
+              PORTFOLIO
+            </h1>
+          </div>
+
+          <button
+            onClick={handleContinue}
+            className="motion-safe:animate-[fadeUp_0.7s_ease_0.4s_both] group relative mt-6 flex h-12 w-[220px] items-center justify-center rounded-full border border-[#E9A23B]/40 bg-[#E9A23B] text-sm font-semibold text-[#0E1B16] transition-colors duration-300 hover:bg-transparent hover:text-[#E9A23B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A23B]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            continue
+          </button>
         </div>
-      </main>
-    </div>
+
+        {/* Global keyframes — move these to globals.css once you're happy with them */}
+        <style>{`
+          @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @keyframes float {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 26px); }
+          }
+        `}</style>
+      </div>
+    );
+  }
+
+  return (
+    <main>
+
+
+    </main>
   );
 }
