@@ -73,7 +73,7 @@ export default function Contact() {
           <div className="group rounded-2xl border border-[#7C9A82]/30 bg-[#F3EFE6]/[0.02] p-5 transition-all duration-300 hover:border-[#E9A23B]/40 hover:bg-[#E9A23B]/5 hover:-translate-y-1">
             <p className="font-mono text-[10px] tracking-widest text-[#7C9A82]">RESPONSE TIME</p>
             <p className="mt-2 text-lg font-bold text-[#F3EFE6]">&lt; 24 hours</p>
-            <p className="text-sm text-[#F3EFE6]/50">I don&apos;t ghost 👻</p>
+            <p className="text-sm text-[#F3EFE6]/50">I don&apos;t ghost</p>
           </div>
 
         </div>
@@ -84,8 +84,8 @@ export default function Contact() {
         {/* Links row */}
         <div className="mt-8 flex flex-wrap gap-4">
           {[
-            { label: "GitHub", value: "github.com/nico-jay", href: "https://github.com" },
-            { label: "LinkedIn", value: "linkedin.com/in/nico-jay", href: "https://linkedin.com" },
+            { label: "GitHub", value: "https://github.com/Nickhooo", href: "https://github.com/Nickhooo" },
+            { label: "LinkedIn", value: "https://linkedin.com/in/nico-jay", href: "https://linkedin.com/in/dumayas-nico-jay" },
           ].map((link) => (
             <a
               key={link.label}
@@ -111,7 +111,7 @@ export default function Contact() {
           >
             <span className="font-mono text-xs text-[#7C9A82]">Email</span>
             <span className="text-sm text-[#F3EFE6]/70 group-hover:text-[#E9A23B] transition-colors duration-300">
-              nico@email.com
+             dumayasnick@gmail.com
             </span>
             <span className="font-mono text-[10px] text-[#E9A23B] transition-all duration-300">
               {copied ? "✓ copied!" : "copy"}
@@ -120,36 +120,7 @@ export default function Contact() {
         </div>
 
         {/* Message form */}
-        <div className="mt-12">
-          <h3 className="text-2xl font-bold text-[#E9A23B]">Message Me</h3>
-
-          <div className="mt-6 flex flex-col sm:flex-row gap-5">
-            <div className="flex flex-col gap-5 flex-1">
-              <input
-                type="text"
-                placeholder="Name"
-                className="w-full rounded-xl border border-[#7C9A82]/40 bg-[#F3EFE6]/[0.03] px-4 py-3 text-[#F3EFE6] placeholder-[#7C9A82] text-sm outline-none focus:border-[#E9A23B] transition-colors duration-300"
-              />
-              <input
-                type="email"
-                placeholder="Email"
-                className="w-full rounded-xl border border-[#7C9A82]/40 bg-[#F3EFE6]/[0.03] px-4 py-3 text-[#F3EFE6] placeholder-[#7C9A82] text-sm outline-none focus:border-[#E9A23B] transition-colors duration-300"
-              />
-            </div>
-            <textarea
-              placeholder="Message"
-              rows={4}
-              className="flex-1 rounded-xl border border-[#7C9A82]/40 bg-[#F3EFE6]/[0.03] px-4 py-3 text-[#F3EFE6] placeholder-[#7C9A82] text-sm outline-none focus:border-[#E9A23B] transition-colors duration-300 resize-none"
-            />
-          </div>
-
-          <div className="mt-5 flex justify-center">
-            <button className="group relative rounded-full bg-[#E9A23B] px-10 py-3 text-sm font-semibold text-[#0E1B16] transition-all duration-300 hover:bg-transparent hover:text-[#E9A23B] border border-[#E9A23B]">
-              Send Message
-              <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </button>
-          </div>
-        </div>
+        
 
       </div>
     </section>
